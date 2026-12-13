@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { email } from '../lib/contact'
-import { DIAL, DEFAULT_ISO, assemble, exampleFor, phoneLooksOff } from '../lib/dial'
+import { DEFAULT_ISO, assemble, exampleFor, phoneLooksOff } from '../lib/dial'
+import CountryPicker from './CountryPicker'
 
 /* The message form.
 
@@ -245,16 +246,19 @@ export default function Message() {
         <legend>PHONE NUMBER — OPTIONAL</legend>
 
         <div className="message__dial">
-          <label>
-            <span>COUNTRY</span>
-            <select value={form.iso} onChange={set('iso')} autoComplete="tel-country-code">
-              {DIAL.map((country) => (
-                <option key={country.iso} value={country.iso}>
-                  {country.name} ({country.code})
-                </option>
-              ))}
-            </select>
-          </label>
+          {/* Not a <label>: the control is a button, and wrapping a
+              button in a label makes the label's click toggle it twice. */}
+          <div className="message__country">
+            <span id="country-label">COUNTRY</span>
+            <CountryPicker
+              iso={form.iso}
+              labelledBy="country-label"
+              onPick={(next) => {
+                if (state === 'sent' || state === 'draft') setState('idle')
+                setForm({ ...form, iso: next })
+              }}
+            />
+          </div>
 
           <label data-bad={!!showing('phone')}>
             <span>NUMBER</span>

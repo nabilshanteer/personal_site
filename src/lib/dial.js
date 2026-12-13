@@ -30,7 +30,7 @@ export const DIAL = [
   { iso: 'CO', code: '+57', name: 'Colombia', eg: '321 1234567' },
   { iso: 'HR', code: '+385', name: 'Croatia', eg: '91 234 5678' },
   { iso: 'CY', code: '+357', name: 'Cyprus', eg: '96 123456' },
-  { iso: 'CZ', code: '+420', name: 'Czechia', eg: '601 123 456' },
+  { iso: 'CZ', code: '+420', name: 'Czechia', eg: '601 123 456' , alias: ['Czech Republic'] },
   { iso: 'DK', code: '+45', name: 'Denmark', eg: '32 12 34 56' },
   { iso: 'EG', code: '+20', name: 'Egypt', eg: '100 123 4567' },
   { iso: 'EE', code: '+372', name: 'Estonia', eg: '5123 4567' },
@@ -44,7 +44,7 @@ export const DIAL = [
   { iso: 'IS', code: '+354', name: 'Iceland', eg: '611 1234' },
   { iso: 'IN', code: '+91', name: 'India', eg: '81234 56789' },
   { iso: 'ID', code: '+62', name: 'Indonesia', eg: '812 345 678' },
-  { iso: 'IE', code: '+353', name: 'Ireland', eg: '85 012 3456' },
+  { iso: 'IE', code: '+353', name: 'Ireland', eg: '85 012 3456' , alias: ['Eire'] },
   { iso: 'IL', code: '+972', name: 'Israel', eg: '50 123 4567' },
   { iso: 'IT', code: '+39', name: 'Italy', eg: '312 345 6789' },
   { iso: 'JP', code: '+81', name: 'Japan', eg: '90 1234 5678' },
@@ -59,7 +59,7 @@ export const DIAL = [
   { iso: 'MT', code: '+356', name: 'Malta', eg: '9696 1234' },
   { iso: 'MX', code: '+52', name: 'Mexico', eg: '55 1234 5678' },
   { iso: 'MA', code: '+212', name: 'Morocco', eg: '650 123456' },
-  { iso: 'NL', code: '+31', name: 'Netherlands', eg: '6 12345678' },
+  { iso: 'NL', code: '+31', name: 'Netherlands', eg: '6 12345678' , alias: ['Holland'] },
   { iso: 'NZ', code: '+64', name: 'New Zealand', eg: '21 123 4567' },
   { iso: 'NG', code: '+234', name: 'Nigeria', eg: '802 123 4567' },
   { iso: 'NO', code: '+47', name: 'Norway', eg: '406 12 345' },
@@ -76,7 +76,7 @@ export const DIAL = [
   { iso: 'SK', code: '+421', name: 'Slovakia', eg: '912 123 456' },
   { iso: 'SI', code: '+386', name: 'Slovenia', eg: '31 234 567' },
   { iso: 'ZA', code: '+27', name: 'South Africa', eg: '71 123 4567' },
-  { iso: 'KR', code: '+82', name: 'South Korea', eg: '10 1234 5678' },
+  { iso: 'KR', code: '+82', name: 'South Korea', eg: '10 1234 5678' , alias: ['Korea'] },
   { iso: 'ES', code: '+34', name: 'Spain', eg: '612 34 56 78' },
   { iso: 'LK', code: '+94', name: 'Sri Lanka', eg: '71 234 5678' },
   { iso: 'SE', code: '+46', name: 'Sweden', eg: '70 123 45 67' },
@@ -84,15 +84,49 @@ export const DIAL = [
   { iso: 'TW', code: '+886', name: 'Taiwan', eg: '912 345 678' },
   { iso: 'TH', code: '+66', name: 'Thailand', eg: '81 234 5678' },
   { iso: 'TN', code: '+216', name: 'Tunisia', eg: '20 123 456' },
-  { iso: 'TR', code: '+90', name: 'Türkiye', eg: '501 234 56 78' },
+  { iso: 'TR', code: '+90', name: 'Türkiye', eg: '501 234 56 78' , alias: ['Turkey'] },
   { iso: 'UA', code: '+380', name: 'Ukraine', eg: '50 123 4567' },
-  { iso: 'AE', code: '+971', name: 'United Arab Emirates', eg: '50 123 4567' },
-  { iso: 'GB', code: '+44', name: 'United Kingdom', eg: '7400 123456' },
-  { iso: 'US', code: '+1', name: 'United States', eg: '(201) 555-0123' },
+  { iso: 'AE', code: '+971', name: 'United Arab Emirates', eg: '50 123 4567' , alias: ['UAE', 'Emirates'] },
+  { iso: 'GB', code: '+44', name: 'United Kingdom', eg: '7400 123456' , alias: ['UK', 'Britain', 'England', 'Scotland', 'Wales'] },
+  { iso: 'US', code: '+1', name: 'United States', eg: '(201) 555-0123' , alias: ['USA', 'America', 'United States of America'] },
   { iso: 'VN', code: '+84', name: 'Vietnam', eg: '91 234 56 78' },
 ]
 
 export const DEFAULT_ISO = 'GB'
+
+/* Find a country by whatever someone types.
+
+   Three things get typed into a box like this: a name, a dialling code,
+   and a short form that is not the country's name at all — UAE, UK,
+   USA. Matching only the official name sends people scrolling through
+   seventy-four entries for the one they already know how to say.
+
+   Digits match the code with or without its plus. Everything else
+   matches the name, the two-letter code or an alias, and names that
+   start with the query come before names that merely contain it, so
+   typing "ind" offers India before Indonesia. */
+export function search(query) {
+  const q = String(query ?? '').trim().toLowerCase()
+  if (!q) return DIAL
+
+  const digits = q.replace(/[^0-9]/g, '')
+  if (digits && /^[+0-9\s()-]+$/.test(q)) {
+    return DIAL.filter((c) => c.code.replace('+', '').startsWith(digits))
+  }
+
+  const scored = []
+  for (const c of DIAL) {
+    const name = c.name.toLowerCase()
+    const names = [name, ...(c.alias ?? []).map((a) => a.toLowerCase())]
+    let rank = null
+    if (names.some((n) => n === q)) rank = 0
+    else if (c.iso.toLowerCase() === q) rank = 1
+    else if (names.some((n) => n.startsWith(q))) rank = 2
+    else if (names.some((n) => n.includes(q))) rank = 3
+    if (rank !== null) scored.push({ c, rank })
+  }
+  return scored.sort((a, b) => a.rank - b.rank || a.c.name.localeCompare(b.c.name)).map((s) => s.c)
+}
 
 const find = (iso) => DIAL.find((c) => c.iso === iso)
 
