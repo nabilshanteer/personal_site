@@ -19,7 +19,7 @@ export const email = () => `${MAILBOX[0]}@${MAILBOX[1]}.${MAILBOX[2]}`
 
 /* Shown as written; the spaces are how a person reads a number, and the
    tel: link strips them. */
-export const PHONE = '+44 7402 449929'
+export const PHONE = '+971 58 646 9929'
 export const tel = () => PHONE.replace(/\s+/g, '')
 
 export const LINES = [

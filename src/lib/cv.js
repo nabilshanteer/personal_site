@@ -24,7 +24,7 @@ export const PREVIEW = '/doc/cv-preview.jpg'
 
 export const WHO = {
   name: 'Nabil Al-Shanteer',
-  citizenship: 'French & British Citizen',
+  citizenship: 'French & British Citizen · UAE Residence Holder',
   linkedin: 'https://www.linkedin.com/in/nabil-al-shanteer/',
   github: 'https://github.com/nabilshanteer',
 }
@@ -32,25 +32,27 @@ export const WHO = {
 export const EXPERIENCE = [
   {
     id: 'pwc',
-    org: 'PwC',
+    org: 'PwC Middle East',
     short: 'PwC',
-    role: 'Technology Consultant Intern',
+    role: 'Consultant — Cybersecurity & Digital Trust',
+    place: 'Dubai, UAE',
     from: 'Nov 2026',
     /* Open ended. The scope reads null as "still running" and holds the
        pulse high to the right edge of the graph rather than inventing an
        end date for it. */
     to: null,
-    upcoming: true,
-    links: [],
+    links: [
+      {
+        label: 'Job Update',
+        href: 'https://www.linkedin.com/feed/update/urn:li:activity:7526303976623996928/',
+      },
+    ],
     projects: [],
-    place: 'Dubai, UAE',
-    /* Subject-less, like every other bullet on the CV, so a role that has
-       not started yet still reads in the same voice as the ones that
-       have. Forward-looking on purpose: nothing has happened yet, and a
-       bullet claiming otherwise would be the one untrue line here. */
     points: [
-      'Moving from building systems to advising on them, taking an electronics and AI background into technology consulting.',
-      'Looking forward to meeting the team and getting into client work.',
+      'Delivering cybersecurity consulting support for a client in the nuclear energy sector.',
+      'Formulated a client-custom, vendor-agnostic Third-Party Risk Management framework for a range of vendors spanning manpower providers to cloud service providers to operational technology.',
+      'Familiarising with cyber-industry tools like Attack Surface Management, as well as alignment with cyber regulatory requirements and business objectives for a client in the GCC.',
+      "Currently tasked with formulating a Cybersecurity Steering Committee charter and job descriptions for full-time employees aligning with the client's organizational structure, based on the client's policies, procedures, risk management framework.",
     ],
   },
   {
@@ -99,20 +101,6 @@ export const EXPERIENCE = [
       label: 'Context Bloating Demo',
       href: 'https://www.linkedin.com/posts/nabil-al-shanteer_unveiling-bloctogpts-first-milestone-a-activity-7396165233544687616-Unnd',
     },
-  },
-  {
-    id: 'asher',
-    org: 'Asher',
-    short: 'Asher',
-    role: 'Machine Learning Researcher (Intern)',
-    place: 'Amman, Jordan',
-    from: 'Jul 2024',
-    to: 'Sep 2024',
-    links: [],
-    projects: [],
-    points: [
-      'Collected & curated hundreds of gesture images to train a convolutional neural network converting real-time Arabic Sign Language into written Arabic text. Model evaluation followed.',
-    ],
   },
 ]
 
@@ -229,10 +217,9 @@ export const STACKS = [
 ]
 
 export const NOTES = [
-  'Cross-functional finance and engineering skills, paired with strong presentation skills and resilience towards unfamiliar problems. Solution-driven & optimiser, efficient worker, maintainer of effective communication.',
   'Able to perform under high pressure. Adaptive to company changes, ability to multitask and prioritise, multiple displays of effective project management.',
-  'Interested in the intersection of quantitative modelling, machine learning, and financial markets — particularly in algorithmic trading, risk analytics, and data-driven strategy design. Three-year member of the Quantitative Trading Society at the University of Southampton.',
-  'Coming from a Middle Eastern background with strong ties to the region, native speaker of Arabic & French, experience studying under British systems and adapting to said work ethic.',
+  'Three-year member of the Quantitative Trading Society at the University of Southampton.',
+  'A Middle Eastern background with strong ties to the region, native speaker of Arabic & French, experience studying and working under British systems.',
 ]
 
 /* Where he has been, as its own channel.
